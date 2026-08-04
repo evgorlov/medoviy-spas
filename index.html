@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Горшочек мёда на Медовый Спас — собери с друзьями и получи подарок | FitStars</title>
+<meta name="description" content="14 августа — Медовый Спас. Заведи горшочек мёда, позови друзей наполнить его ложечками и открой подарки от FitStars: предсказание, задание и скидку на подписку.">
+<!-- на проде FitStars: заменить SITE ниже на https://fitstars.ru/honey-spas/ -->
+<link rel="canonical" href="https://medoviy-spas.vercel.app/" id="canonical">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f7cf6b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 32'%3E%3Cpath d='M17 0l4.6 10.2L33 11.6l-8.4 7.6 2.3 11.2L17 24.8 7.1 30.4l2.3-11.2L1 11.6l11.4-1.4L17 0z' fill='%23ef16b0'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FitStars">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://medoviy-spas.vercel.app/" id="ogUrl">
+<meta property="og:title" content="Мой горшочек мёда на Медовый Спас 🍯" id="ogTitle">
+<meta property="og:description" content="Положи ложечку мёда в мой горшочек — и заведи свой. За 3, 7 и 10 ложек открываются подарки от FitStars." id="ogDesc">
+<meta property="og:image" content="https://medoviy-spas.vercel.app/og.png" id="ogImage">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Мой горшочек мёда на Медовый Спас 🍯" id="twTitle">
+<meta name="twitter:description" content="Положи ложечку мёда в мой горшочек — и заведи свой. За 3, 7 и 10 ложек открываются подарки от FitStars." id="twDesc">
+<meta name="twitter:image" content="https://medoviy-spas.vercel.app/og.png" id="twImage">
+<script>
+/* Абсолютный SITE для OG-краулеров. После смены домена — править и meta выше. */
+window.SITE = 'https://medoviy-spas.vercel.app';
+(function () {
+  var isFriend = /(?:\?|&)friend=/.test(location.search);
+  var origin = (location.origin && location.origin !== 'null') ? location.origin : window.SITE;
+  var pageUrl = origin + '/' + (isFriend ? location.search : '');
+  var image = origin + (isFriend ? '/og-friend.png' : '/og.png');
+  var title = isFriend
+    ? 'Положи ложечку мёда в мой горшочек 🍯'
+    : 'Мой горшочек мёда на Медовый Спас 🍯';
+  var desc = isFriend
+    ? 'Друг зовёт наполнить горшочек на Медовый Спас. За 3, 7 и 10 ложек — подарки от FitStars.'
+    : 'Положи ложечку мёда в мой горшочек — и заведи свой. За 3, 7 и 10 ложек открываются подарки от FitStars.';
+  function set(id, attr, val){ var el = document.getElementById(id); if(el) el.setAttribute(attr, val); }
+  set('canonical', 'href', origin + '/');
+  set('ogUrl', 'content', pageUrl);
+  set('ogTitle', 'content', title);
+  set('ogDesc', 'content', desc);
+  set('ogImage', 'content', image);
+  set('twTitle', 'content', title);
+  set('twDesc', 'content', desc);
+  set('twImage', 'content', image);
+})();
+</script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Горшочек мёда на Медовый Спас",
+"applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ru",
+"offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"},
+"publisher":{"@type":"Organization","name":"FitStars","url":"https://fitstars.ru"}}
+</script>
+
+<script>
+const BASE = './assets/';
+
+window.ASSETS = {
+  bg:        BASE + 'Background.png',
+  potEmpty:  BASE + 'HoneyOFF_pot_cut_img.png',
+  potFull:   BASE + 'HoneyOn_pot_cut_img.png',
+  bow:       BASE + 'Bow_pot_img.png',
+  honeycomb: BASE + 'Honey_honeycomb_img.png',
+  potMini:   BASE + 'Honey_pot_img.png',
+  gift:      BASE + 'Gift2_img.png',
+  check:     BASE + 'Check_img.png'
+};
+
+/* Слои мёда. Порядок в списке не важен: прототип загрузит все,
+   померит пропорции и сам разложит их по уровням 1…10. */
+window.HONEY_FILES = [
+  'Intersect.png','Intersect-1.png','Intersect-2.png','Intersect-3.png','Intersect-4.png',
+  'Intersect-5.png','Intersect-6.png','Intersect-7.png','Intersect-8.png','Intersect-9.png'
+];
+
+/* Координаты мёда из Figma, контейнер 480×480. [x, y, w, h] */
+window.HONEY_BOX = {
+  1:[124.2,378.6,231.6,35.7],  2:[111.2,342.0,257.6,72.3],
+  3:[102.7,306.0,273.9,108.3], 4:[97.7,270.0,284.2,144.3],
+  5:[96.4,234.0,287.2,180.3],  6:[96.4,198.0,287.2,216.3],
+  7:[96.4,162.0,287.2,252.3],  8:[96.4,126.0,287.2,288.3],
+  9:[96.4,90.0,287.2,324.3],  10:[96.4,37.6,287.2,376.7]
+};
+/* Бант: 330×330 в точке [76,16] */
+window.BOW_BOX = [76,16,330,330];
+</script>
+
+<style>
+@font-face{font-family:'Gilroy';font-weight:400;font-display:swap;
+  src:url('https://raw.githubusercontent.com/evgorlov/assets/main/assets/fonts/Gilroy/Gilroy-Regular.woff2') format('woff2')}
+@font-face{font-family:'Gilroy';font-weight:500;font-display:swap;
+  src:url('https://raw.githubusercontent.com/evgorlov/assets/main/assets/fonts/Gilroy/Gilroy-Medium.woff2') format('woff2')}
+@font-face{font-family:'Gilroy';font-weight:600;font-display:swap;
+  src:url('https://raw.githubusercontent.com/evgorlov/assets/main/assets/fonts/Gilroy/Gilroy-Semibold.woff2') format('woff2')}
+@font-face{font-family:'Gilroy';font-weight:700;font-display:swap;
+  src:url('https://raw.githubusercontent.com/evgorlov/assets/main/assets/fonts/Gilroy/Gilroy-Bold.woff2') format('woff2')}
+@font-face{font-family:'Gilroy';font-weight:800;font-display:swap;
+  src:url('https://raw.githubusercontent.com/evgorlov/assets/main/assets/fonts/Gilroy/Gilroy-Extrabold.woff2') format('woff2')}
+
+:root{
+  --navy:#181d31; --ink-2:#414657; --ink-3:#7a8096;
+  --pink:#ef16b0; --pink-bar:#ef6bb0; --green:#08c408; --green-soft:#d7f3c9;
+  --card:#fff; --share-bg:#fef6eb; --share-ink:#956316;
+  --track:#e7e7ec; --step-bg:#f4f7f9;
+  --r-card:24px; --r-block:16px; --r-pill:50px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Gilroy',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  color:var(--navy);background:#fdf6e6;padding-bottom:60px}
+img{display:block;max-width:100%}
+button{font-family:inherit;border:none;cursor:pointer}
+
+/* ── шапка ─────────────────────────────────────────────── */
+.header{background:#fff;height:60px;display:flex;align-items:center;justify-content:center;padding:0 16px}
+.header img{height:28px;width:auto}
+
+/* ── баннер: соты слева от текста, группа по центру ────── */
+.banner{position:relative;overflow:hidden;background:linear-gradient(90deg,#fdf0b4,#fcdf85 45%,#f7cf6b)}
+.banner-inner{
+  height:80px;max-width:1240px;margin:0 auto;padding:0 12px;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+}
+/* картинка — первое, чем жертвуем: текст всегда в одну строку */
+.banner-art{position:relative;width:76px;height:100%;flex:0 1 auto;min-width:0;overflow:hidden}
+.banner-art img{position:absolute}
+.banner-art .comb{width:78px;left:-6px;top:50%;transform:translateY(-46%)}
+.banner-art .jar{width:56px;left:30px;top:50%;transform:translateY(-40%)}
+.banner-title{font-size:18px;line-height:1.3;font-weight:700;white-space:nowrap;flex:none}
+.banner .btn{flex:none}
+.banner .btn.round{width:48px;padding:0;border-radius:50%}
+.banner .btn.round .full{display:none}
+.banner .btn:not(.round) .arr{display:none}
+@media (max-width:420px){ .banner-art{display:none} }
+
+/* ── сцена ─────────────────────────────────────────────── */
+.stage{background:#f6e7c2 center/cover no-repeat;padding:0 0 16px}
+.stage-inner{
+  max-width:1240px;margin:0 auto;
+  display:grid;gap:8px;
+  grid-template-columns:1fr;
+  grid-template-areas:"pot" "info" "gifts";
+  align-items:center;
+}
+.area-info{grid-area:info}
+.area-pot{grid-area:pot;display:flex;flex-direction:column;align-items:center;gap:12px}
+.area-gifts{grid-area:gifts}
+
+/* ── горшочек ──────────────────────────────────────────── */
+.pot{position:relative;width:100%;max-width:480px;aspect-ratio:1/1;margin:0 auto}
+.pot .base{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pot .fullpot{opacity:0;transition:opacity .45s ease}
+.pot.filled .fullpot{opacity:1}
+.pot .honey{position:absolute;object-fit:fill;opacity:0;transition:opacity .4s ease}
+.pot .honey.on{opacity:1}
+.pot .bow{position:absolute;object-fit:contain;opacity:0;transform:scale(.92);
+  transform-origin:50% 30%;transition:opacity .4s .25s,transform .4s .25s cubic-bezier(.34,1.56,.64,1)}
+.pot.sealed .bow{opacity:1;transform:scale(1)}
+.pot .missing{position:absolute;inset:0;display:grid;place-items:center;text-align:center;
+  border:2px dashed #d9c08a;border-radius:24px;color:#a4813a;font-size:13px;padding:16px}
+@media (prefers-reduced-motion:reduce){.pot .honey,.pot .bow,.fill{transition:none}}
+
+/* ── карточки ──────────────────────────────────────────── */
+.card{background:var(--card);border-radius:var(--r-card);padding:20px;margin:0 8px;
+  display:flex;flex-direction:column;gap:20px;box-shadow:0 12px 40px rgba(120,80,20,.10)}
+.card-head{display:flex;flex-direction:column;gap:4px}
+.h1{margin:0;font-size:28px;line-height:1.25;font-weight:700}
+.sub{font-size:14px;line-height:1.4;font-weight:500;color:var(--ink-2)}
+.card-title{margin:0;font-size:18px;line-height:1.3;font-weight:700}
+
+.progress-block{display:flex;flex-direction:column;gap:4px}
+.pct-row{display:flex;align-items:baseline;gap:6px}
+.pct{font-size:30px;line-height:1.25;font-weight:800;font-variant-numeric:tabular-nums}
+.pct-label{font-size:14px;font-weight:700;color:var(--ink-3)}
+.track{position:relative;height:24px;border-radius:24px;background:var(--track)}
+.fill{height:100%;width:0;border-radius:24px;background:var(--pink-bar);
+  transition:width .7s cubic-bezier(.22,1,.36,1)}
+.track .gift{position:absolute;right:-14px;top:-9px;width:42px;height:42px;pointer-events:none}
+.track .gift-fb{position:absolute;right:-6px;top:-6px;font-size:30px;line-height:1}
+.hint{font-size:14px;line-height:1.55;color:var(--ink-2)}
+
+.share-block{background:var(--share-bg);border-radius:var(--r-block);padding:16px;
+  display:flex;flex-direction:column;gap:12px}
+.share-text{margin:0;font-size:18px;line-height:1.3;font-weight:700;color:var(--share-ink);text-align:center}
+
+.btn{height:48px;border-radius:var(--r-pill);padding:0 24px;display:inline-flex;align-items:center;
+  justify-content:center;gap:8px;font-size:16px;font-weight:700;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--green);color:#fff}
+.btn-block{width:100%}
+.btn-ghost{background:#fff;color:var(--navy);box-shadow:0 4px 14px rgba(24,29,49,.10);
+  white-space:nowrap;height:44px;padding:0 20px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+
+.steps{display:flex;flex-direction:column;gap:14px}
+.step{display:flex;align-items:center;gap:12px}
+.badge{width:48px;height:48px;flex:none;border-radius:50%;background:var(--step-bg);
+  display:grid;place-items:center;font-size:16px;font-weight:700;color:var(--navy);
+  overflow:hidden;line-height:1}
+.step.next .badge{background:#fff;border:2px solid var(--pink);color:var(--pink)}
+.step.done .badge{background:var(--green-soft);border:none}
+.badge svg,.badge img{width:28px;height:28px;display:block}
+.step-text{flex:1;min-width:0}
+.step-title{font-size:15px;line-height:1.35;font-weight:700}
+.step-desc{font-size:14px;line-height:1.45;color:var(--ink-2)}
+
+.toast{position:fixed;left:50%;bottom:76px;transform:translate(-50%,16px);background:var(--navy);
+  color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;
+  pointer-events:none;transition:.25s;z-index:90;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.overlay{position:fixed;inset:0;background:rgba(24,29,49,.5);z-index:95;display:none;place-items:center;padding:20px}
+.overlay.show{display:grid}
+.modal{background:linear-gradient(180deg,#fff6e4,#fff);border-radius:var(--r-card);padding:28px;
+  max-width:380px;width:100%;display:flex;flex-direction:column;gap:14px;text-align:center}
+.modal h3{margin:0;font-size:24px;line-height:1.25}
+.modal p{margin:0;font-size:16px;line-height:1.5;color:var(--ink-2)}
+.modal .emoji{font-size:52px}
+.promo{font-size:22px;font-weight:800;letter-spacing:2px;background:var(--share-bg);
+  border-radius:var(--r-block);padding:14px;font-variant-numeric:tabular-nums}
+
+.dev{position:fixed;left:0;right:0;bottom:0;z-index:100;background:var(--navy);color:#fff;
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;font-size:13px}
+.dev button{background:rgba(255,255,255,.14);color:#fff;border-radius:8px;padding:6px 10px;
+  font-size:13px;font-weight:600}
+.dev button.active{background:var(--green)}
+.dev .sep{width:1px;height:20px;background:rgba(255,255,255,.2);margin:0 4px}
+.dev .spacer{flex:1}
+.dev .status{opacity:.7;font-size:12px}
+
+/* подсказка анониму: не потеряй горшочек */
+.save-hint{display:flex;gap:8px;align-items:flex-start;background:#fff8e6;border-radius:var(--r-block);
+  padding:12px 14px;font-size:13px;line-height:1.4;color:var(--share-ink)}
+.save-hint a{color:var(--share-ink);font-weight:700}
+/* правила акции */
+.rules{text-align:center;padding:20px 16px 8px}
+.rules a{font-size:13px;color:var(--ink-2);text-decoration:underline;opacity:.75}
+.rules a:hover{opacity:1}
+/* экран-заглушка: горшочек не найден / акция завершилась */
+.note-card{max-width:420px;margin:40px auto;background:#fff;border-radius:var(--r-card);padding:32px 24px;
+  text-align:center;display:flex;flex-direction:column;gap:16px;box-shadow:0 12px 40px rgba(120,80,20,.10)}
+.note-card .emoji{font-size:52px}
+.note-card h2{margin:0;font-size:24px;line-height:1.25}
+.note-card p{margin:0;font-size:16px;line-height:1.5;color:var(--ink-2)}
+/* кнопка в процессе запроса */
+.btn.loading{pointer-events:none;opacity:.7}
+.btn.loading::after{content:'';width:16px;height:16px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.5);border-top-color:#fff;animation:spin .7s linear infinite}
+.btn-ghost.loading::after{border-color:rgba(24,29,49,.3);border-top-color:var(--navy)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── планшет ───────────────────────────────────────────── */
+@media (min-width:768px){
+  .card{margin:0;padding:24px}
+  .banner-inner{gap:16px;height:50px;padding:0 16px}
+  .banner-title{font-size:20px}
+  .banner-art{width:200px}
+  .banner-art .comb{width:130px;left:0}
+  .banner-art .jar{width:86px;left:76px}
+  .stage{padding:32px 24px 40px}
+  .stage-inner{gap:20px;max-width:720px}
+  .sub,.pct-label,.hint{font-size:16px}
+  .pct{font-size:32px}
+  .share-text,.card-title{font-size:20px}
+  .step-title{font-size:16px}
+}
+/* ── десктоп ───────────────────────────────────────────── */
+@media (min-width:1080px){
+  .header{height:80px}
+  .header img{height:34px}
+  /* пропорция сцены как в макете: 680/1440 = 47.22% ширины.
+     Фон масштабируем по ширине и прижимаем к верху — тогда нижняя
+     граница полупрозрачного слоя внутри картинки (она на ~86% её высоты)
+     всегда остаётся ниже видимой области и не даёт горизонтальной полосы. */
+  .stage{
+    padding:40px 40px 48px;
+    min-height:47.22vw;
+    max-height:none;
+    background-size:100% auto;
+    background-position:center top;
+    display:flex;align-items:center;
+  }
+  .stage-inner{
+    width:100%;max-width:1240px;gap:24px;
+    grid-template-columns:minmax(300px,356px) 1fr minmax(300px,356px);
+    grid-template-areas:"info pot gifts";
+  }
+  .area-pot{gap:24px}
+}
+@media (min-width:1240px){ .stage{padding:40px 100px 48px} }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <img src="https://raw.githubusercontent.com/evgorlov/assets/main/assets/logo/fitstars-logo.svg" alt="FitStars">
+</header>
+
+<div class="banner">
+  <div class="banner-inner">
+    <div class="banner-art">
+      <img class="comb" id="artComb" alt="">
+      <img class="jar"  id="artJar"  alt="">
+    </div>
+    <span class="banner-title">С Медовым Спасом! 🍯</span>
+    <button class="btn btn-primary" id="bannerBtn">
+      <span class="full">Открыть Премиум</span>
+      <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<main class="stage" id="stage">
+  <div class="stage-inner">
+
+    <section class="card area-info">
+      <div class="card-head">
+        <h1 class="h1" id="title">Твой горшочек</h1>
+        <div class="sub" id="subline">0 из 10 ложечек собрано</div>
+      </div>
+
+      <div class="progress-block" id="progressBlock">
+        <div class="pct-row">
+          <span class="pct" id="pct">0%</span>
+          <span class="pct-label">наполнено</span>
+        </div>
+        <div class="track">
+          <div class="fill" id="fill"></div>
+          <img class="gift" id="giftIcon" alt="">
+        </div>
+        <div class="hint" id="hint">+3 до приза</div>
+      </div>
+
+      <div class="share-block" id="shareBlock">
+        <p class="share-text" id="shareText">Поделись, чтобы наполнить горшочек и получить призы</p>
+        <button class="btn btn-primary btn-block" id="shareBtn">
+          <span id="shareLabel">Поделиться</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" id="shareIcon"><path d="M18 8a3 3 0 100-6 3 3 0 000 6zM6 15a3 3 0 100-6 3 3 0 000 6zM18 22a3 3 0 100-6 3 3 0 000 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="save-hint" id="saveHint" style="display:none">
+        <span>🔐</span>
+        <span>Горшочек сейчас живёт в этом браузере. <a href="#" id="saveLink">Войди</a>, чтобы не потерять ложечки друзей.</span>
+      </div>
+    </section>
+
+    <div class="area-pot">
+      <div class="pot" id="pot">
+        <img class="base" id="potEmpty" alt="Горшочек">
+        <img class="base fullpot" id="potFull" alt="">
+        <img class="honey" id="honeyA" alt="">
+        <img class="honey" id="honeyB" alt="">
+        <img class="bow"   id="potBow" alt="">
+      </div>
+      <button class="btn btn-primary" id="fillBtn" style="display:none">Пополнить горшочек для друга</button>
+    </div>
+
+    <section class="card area-gifts">
+      <h2 class="card-title" id="giftsTitle">Призы за наполнение</h2>
+      <div class="steps" id="steps"></div>
+    </section>
+
+  </div>
+
+  <div class="note-card" id="noteScreen" style="display:none">
+    <div class="emoji" id="noteEmoji">🍯</div>
+    <h2 id="noteTitle"></h2>
+    <p id="noteText"></p>
+    <button class="btn btn-primary btn-block" id="noteBtn"></button>
+  </div>
+</main>
+
+<div class="rules"><a href="#" id="rulesLink">Правила акции</a></div>
+
+<div class="toast" id="toast"></div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="emoji" id="mEmoji">🎁</div>
+    <h3 id="mTitle"></h3>
+    <p id="mText"></p>
+    <div class="promo" id="mPromo" style="display:none"></div>
+    <button class="btn btn-primary btn-block" id="mClose">Забрать</button>
+  </div>
+</div>
+
+<div class="dev">
+  <button data-n="0" class="lvl">0</button>
+  <button data-n="1" class="lvl">1</button>
+  <button data-n="3" class="lvl">3</button>
+  <button data-n="5" class="lvl">5</button>
+  <button data-n="7" class="lvl">7</button>
+  <button data-n="10" class="lvl">10</button>
+  <button id="devPlus">+1</button>
+  <span class="sep"></span>
+  <button id="devOwner" class="active">Свой</button>
+  <button id="devFriend">Друга</button>
+  <span class="sep"></span>
+  <button data-seg="anon" class="seg active">Аноним</button>
+  <button data-seg="user" class="seg">Юзер</button>
+  <button data-seg="premium" class="seg">Premium</button>
+  <span class="sep"></span>
+  <button id="devHasOwn">У друга есть свой</button>
+  <button id="devSelfLink">Своя ссылка</button>
+  <button id="devNotFound">Не найден</button>
+  <button id="devFinished">Акция всё</button>
+  <span class="spacer"></span>
+  <span class="status" id="evCount">событий: 0</span>
+  <button id="devEvents">Лог</button>
+  <span class="status" id="devStatus">мёд: ищу…</span>
+  <button id="devClaimAll">Все призы</button>
+  <button id="devReset">Сброс</button>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════
+   MOCK API. Контракт под бэк — то, что нужно реализовать:
+
+   GET  /api/honey/me
+        → { pot_id, segment: 'anon'|'user'|'premium', has_own_pot }
+
+   GET  /api/honey/pot/:id
+        → 404 { error:'not_found' }             — битая или чужая удалённая ссылка
+        → { pot_id, spoons, sealed, can_add,
+            is_owner,                            — пришёл по своей же ссылке
+            viewer_has_own_pot,                  — у гостя уже есть горшочек
+            campaign_active,                     — акция ещё идёт
+            prizes:[{ threshold, unlocked, claimed, prize_type, title, payload }] }
+        // prize_type фиксируется в момент ПЕРЕХОДА через порог и больше не меняется:
+        //   аноним открыл десятку → 'trial', зарегистрировался → всё равно 'trial'.
+        //   title/payload отдаются только после claim.
+
+   POST /api/honey/pot/:id/spoon
+        → { ok:true, spoons } | { ok:false, reason:'already_added'|'self'|'full'|'finished' }
+        // атомарно, UNIQUE(pot_id, guest_key); guest_key = fs_device_id
+
+   POST /api/honey/pot/:id/prize/:threshold/claim
+        → 401 { error:'auth_required' }          — аноним на призе, требующем аккаунт
+        → { ok:true, title, payload }
+        // промокоды и сертификаты — РАЗНЫЕ пулы:
+        //   promo_codes   (code, prize_type, assigned_user_id, assigned_at)
+        //   shop_certificates (code, nominal, assigned_user_id, assigned_at)
+
+   POST /api/honey/pot/:id/merge                — перенос горшочка с устройства на аккаунт
+        → { ok:true, pot_id }                   // вызывается после логина
+
+   Уведомления (на бэке, не на фронте): друг положил ложку → пуш/письмо владельцу,
+   не чаще раза в N часов, с текстом «осталось X до подарка». Это главный драйвер
+   возвратов: без него владелец узнаёт о ложках, только если сам зайдёт.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+const LOGIN_URL = 'https://fitstars.ru/login';
+const CAMPAIGN_END = new Date('2026-08-17T23:59:59+03:00');   // отсечка акции
+
+/* Тексты призов. prize_type фиксируется бэком при открытии порога. */
+const PRIZES = {
+  3:{emoji:'🔮',title:'Предсказание',text:'Ближайшая неделя — твоя. Начни с тренировки, которую откладываешь дольше всего.'},
+  7:{emoji:'🎯',title:'Задание',      text:'Три тренировки за выходные. Любые, хоть по 10 минут — важна серия.'},
+  10:{
+    trial:  {emoji:'🎁',title:'7 дней Premium',       text:'Полный доступ ко всем возможностям FitStars на неделю. Войди, чтобы активировать.',
+             cta:'Войти и забрать', needsAuth:true},
+    discount:{emoji:'🍯',title:'Скидка на Premium',   text:'Промокод на подписку. Действует 7 дней, привязан к твоему аккаунту.',
+             promo:'MEDOVYI-4821', cta:'Забрать'},
+    cert:   {emoji:'🏅',title:'Сертификат на 1000 ₽', text:'Сертификат в шоп FitStars. Действует 30 дней, привязан к твоему аккаунту.',
+             promo:'SHOP-1000-MED', cta:'Забрать'}
+  }
+};
+/* какой приз откроется сегменту, если порог возьмут прямо сейчас */
+const typeForSegment = seg => seg === 'anon' ? 'trial' : seg === 'premium' ? 'cert' : 'discount';
+const prizeOf = (t, type) => t === 10 ? PRIZES[10][type || 'trial'] : PRIZES[t];
+
+const MockAPI = (()=>{
+  const fresh = () => ({
+    spoons:0,
+    claimed:{3:false,7:false,10:false},
+    types:{3:null,7:null,10:null},   // зафиксированный тип приза
+    guestAdded:false
+  });
+  let pot = fresh();
+  let flags = {notFound:false, isOwnerLink:false, viewerHasOwnPot:false, finished:false, failNext:false};
+  const wait = (ms=160)=>new Promise(r=>setTimeout(r,ms));
+
+  /* фиксация типа приза в момент перехода порога */
+  function lockTypes(seg){
+    [3,7,10].forEach(t=>{ if(pot.spoons>=t && !pot.types[t]) pot.types[t]=typeForSegment(seg); });
+  }
+
+  return {
+    async getPot(isOwner, seg){
+      await wait(60);
+      if(flags.notFound) return {error:'not_found'};
+      lockTypes(seg);
+      return {
+        spoons:pot.spoons,
+        sealed:pot.spoons>=10,
+        is_owner: !isOwner && flags.isOwnerLink,
+        viewer_has_own_pot: flags.viewerHasOwnPot,
+        campaign_active: !flags.finished && Date.now() < CAMPAIGN_END.getTime(),
+        can_add: !isOwner && !flags.isOwnerLink && !pot.guestAdded && pot.spoons<10 && !flags.finished,
+        prizes:[3,7,10].map(t=>({
+          threshold:t, unlocked:pot.spoons>=t, claimed:pot.claimed[t], prize_type:pot.types[t]
+        }))
+      };
+    },
+    async addSpoon(){
+      await wait();
+      if(flags.failNext){ flags.failNext=false; throw new Error('network'); }
+      if(flags.finished)   return {ok:false,reason:'finished'};
+      if(flags.isOwnerLink) return {ok:false,reason:'self'};
+      if(pot.guestAdded)   return {ok:false,reason:'already_added'};
+      if(pot.spoons>=10)   return {ok:false,reason:'full'};
+      pot.guestAdded=true; pot.spoons++;
+      return {ok:true,spoons:pot.spoons};
+    },
+    async claim(t, seg){
+      await wait();
+      if(pot.spoons<t) return {ok:false,reason:'locked'};
+      const type = pot.types[t] || typeForSegment(seg);
+      /* аноним не может забрать приз, которому нужен аккаунт */
+      if(t===10 && seg==='anon' && PRIZES[10][type].needsAuth) return {ok:false,reason:'auth_required',type};
+      pot.claimed[t]=true;
+      return {ok:true, type};
+    },
+    _set(n){ pot.spoons=n; [3,7,10].forEach(t=>{ if(n<t){ pot.claimed[t]=false; pot.types[t]=null; } }); },
+    _claimAll(){ [3,7,10].forEach(t=>{ if(pot.spoons>=t) pot.claimed[t]=true; }); },
+    _reset(){ pot=fresh(); flags={notFound:false,isOwnerLink:false,viewerHasOwnPot:false,finished:false,failNext:false}; },
+    _flag(k,v){ flags[k]=v; },
+    _flags(){ return flags; }
+  };
+})();
+
+/* ═══════════════════════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+
+let SEGMENT = 'anon';               // на проде — из /api/nuxt/auth/profile
+let mode = new URLSearchParams(location.search).get('friend') ? 'friend' : 'owner';
+let state = null;
+
+/* ── аналитика ─────────────────────────────────────────── */
+const EVENTS = [];
+const UTM = (()=>{
+  const q = new URLSearchParams(location.search), o = {};
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{ if(q.get(k)) o[k]=q.get(k); });
+  return o;
+})();
+function track(name, props = {}){
+  const payload = Object.assign({
+    platform:'web',
+    screen: mode==='owner' ? 'own_pot' : 'friend_pot',
+    segment: SEGMENT,
+    spoons: state ? state.spoons : null,
+    pot_id:'mock-1',
+    friend_id: new URLSearchParams(location.search).get('friend') || null,
+    ts: new Date().toISOString()
+  }, UTM, props);
+  EVENTS.push({name, payload});
+  console.log('%c📊 '+name, 'color:#ef16b0;font-weight:700', payload);
+  if(window.jitsu) window.jitsu.track(name, payload);
+  const c=$('evCount'); if(c) c.textContent='событий: '+EVENTS.length;
+}
+
+/* ── ассеты ────────────────────────────────────────────── */
+const A = window.ASSETS, BOX = window.HONEY_BOX, BOW = window.BOW_BOX;
+const P = v => v/480*100 + '%';
+
+function setImg(el, src){
+  el.src = src;
+  el.onerror = () => {
+    el.style.display='none';
+    if(el.parentElement.classList.contains('pot') && !document.querySelector('.pot .missing')){
+      const d=document.createElement('div'); d.className='missing';
+      d.textContent='Не найден файл: '+src; el.parentElement.appendChild(d);
+    }
+  };
+}
+setImg($('potEmpty'), A.potEmpty);
+setImg($('potFull'),  A.potFull);
+setImg($('artComb'),  A.honeycomb);
+setImg($('artJar'),   A.potMini);
+$('giftIcon').src = A.gift;
+$('giftIcon').onerror = function(){
+  this.style.display='none';
+  const s=document.createElement('span'); s.className='gift-fb'; s.textContent='🎁';
+  this.parentElement.appendChild(s);
+};
+$('stage').style.backgroundImage = `url('${A.bg}')`;
+
+const bow = $('potBow');
+bow.src = A.bow;
+bow.style.left=P(BOW[0]); bow.style.top=P(BOW[1]);
+bow.style.width=P(BOW[2]); bow.style.height=P(BOW[3]);
+bow.onerror = () => bow.style.display='none';
+
+/* ── слои мёда ─────────────────────────────────────────── */
+let HONEY = null;
+const probe = src => new Promise(res=>{
+  const i=new Image();
+  i.onload =()=>res({src, ratio:i.naturalHeight/i.naturalWidth});
+  i.onerror=()=>res(null);
+  i.src=src;
+});
+async function detectHoney(){
+  const found=(await Promise.all(window.HONEY_FILES.map(f=>probe(BASE+f)))).filter(Boolean);
+  if(!found.length){ $('devStatus').textContent='мёд: файлы не найдены'; return; }
+  found.sort((a,b)=>a.ratio-b.ratio);
+  HONEY={};
+  const offset = 10 - found.length;
+  found.forEach((f,i)=>{ HONEY[i+1+offset]=f.src; });
+  $('devStatus').textContent=`мёд: ${found.length} из 10 слоёв`;
+}
+
+let active='A', lastSpoons=null;
+function placeHoney(el,n){
+  const b=BOX[n];
+  el.style.left=P(b[0]); el.style.top=P(b[1]);
+  el.style.width=P(b[2]); el.style.height=P(b[3]);
+}
+function renderPot(spoons, sealed){
+  $('pot').classList.toggle('sealed', sealed);
+  const filled = spoons>=10;
+  $('pot').classList.toggle('filled', filled);
+  if(filled){ $('honeyA').classList.remove('on'); $('honeyB').classList.remove('on'); lastSpoons=spoons; return; }
+  if(!HONEY || spoons===lastSpoons){ lastSpoons=spoons; return; }
+  lastSpoons=spoons;
+  const cur = active==='A' ? $('honeyA') : $('honeyB');
+  const next= active==='A' ? $('honeyB') : $('honeyA');
+  if(spoons===0 || !HONEY[spoons]){ cur.classList.remove('on'); next.classList.remove('on'); return; }
+  next.src=HONEY[spoons]; placeHoney(next,spoons);
+  next.classList.add('on'); cur.classList.remove('on');
+  active = active==='A' ? 'B' : 'A';
+}
+
+/* ── мелочи UI ─────────────────────────────────────────── */
+function toast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2400);
+}
+const wordFor = t => t===3 ? 'ложки' : 'ложек';
+const busy = (btn,on) => btn && btn.classList.toggle('loading', on);
+
+function goLogin(reason){
+  track('honey-auth-click', {reason});
+  const back = encodeURIComponent(location.href);
+  toast('→ ' + LOGIN_URL + '?redirect=…');
+  /* на проде: location.href = `${LOGIN_URL}?redirect=${back}`; */
+  console.log('redirect →', `${LOGIN_URL}?redirect=${back}`);
+}
+
+function makeBadge(done, threshold){
+  const el=document.createElement('div');
+  el.className='badge';
+  if(!done){ el.textContent=threshold; return el; }
+  const img=document.createElement('img');
+  img.src=A.check; img.alt='';
+  img.onerror=()=>{
+    img.remove();
+    el.innerHTML='<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#5fae2e"/>'+
+      '<path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  };
+  el.appendChild(img);
+  return el;
+}
+
+/* ── экраны-заглушки ───────────────────────────────────── */
+function showNote(emoji, title, text, btnLabel, onClick){
+  $('noteEmoji').textContent=emoji;
+  $('noteTitle').textContent=title;
+  $('noteText').textContent=text;
+  $('noteBtn').textContent=btnLabel;
+  $('noteBtn').onclick=onClick;
+  $('noteScreen').style.display='flex';
+  document.querySelector('.stage-inner').style.display='none';
+}
+function hideNote(){
+  $('noteScreen').style.display='none';
+  document.querySelector('.stage-inner').style.display='';
+}
+
+/* ── призы ─────────────────────────────────────────────── */
+function renderSteps(){
+  const box=$('steps'); box.innerHTML='';
+  const next=state.prizes.find(p=>!p.unlocked);
+
+  state.prizes.forEach(p=>{
+    const done   = mode==='friend' ? false : p.unlocked;
+    const isNext = mode==='friend' ? p.threshold===3 : (next && next.threshold===p.threshold);
+
+    const row=document.createElement('div');
+    row.className='step'+(done?' done':'')+(isNext&&!done?' next':'');
+    row.appendChild(makeBadge(done, p.threshold));
+
+    const txt=document.createElement('div');
+    txt.className='step-text';
+    const title = p.claimed ? prizeOf(p.threshold, p.prize_type).title : 'Ещё не открыто';
+    txt.innerHTML=`<div class="step-title">${p.threshold} ${wordFor(p.threshold)}</div>
+      <div class="step-desc">${title}</div>`;
+    row.appendChild(txt);
+
+    if(mode==='owner' && p.unlocked && state.campaign_active){
+      const b=document.createElement('button');
+      b.className='btn btn-ghost';
+      if(p.claimed){
+        b.textContent='Посмотреть';
+        b.onclick=()=>openPrize(p.threshold, p.prize_type, false);
+      } else {
+        const type = p.prize_type || typeForSegment(SEGMENT);
+        const needsAuth = p.threshold===10 && SEGMENT==='anon' && PRIZES[10][type].needsAuth;
+        b.textContent = needsAuth ? 'Войти' : 'Получить';
+        b.onclick=()=>claimPrize(p.threshold, b);
+      }
+      row.appendChild(b);
+    }
+    box.appendChild(row);
+  });
+}
+
+async function claimPrize(t, btn){
+  track('honey-prize-claim-click', {threshold:t});
+  busy(btn,true);
+  let res;
+  try{ res = await MockAPI.claim(t, SEGMENT); }
+  catch(e){ busy(btn,false); toast('Не получилось. Попробуй ещё раз'); track('honey-error',{where:'claim'}); return; }
+  busy(btn,false);
+
+  if(!res.ok && res.reason==='auth_required'){
+    track('honey-auth-required', {threshold:t, prize_type:res.type});
+    openPrize(t, res.type, true);          // модалка объясняет приз и ведёт на логин
+    return;
+  }
+  if(!res.ok){ toast('Приз ещё не открыт'); return; }
+
+  track('honey-prize-claimed', {threshold:t, prize_type:res.type});
+  await refresh();
+  openPrize(t, res.type, true);
+}
+
+function openPrize(t, type, isNew){
+  const p = prizeOf(t, type);
+  $('mEmoji').textContent=p.emoji;
+  $('mTitle').textContent=p.title;
+  $('mText').textContent=p.text;
+  $('mPromo').style.display=p.promo?'block':'none';
+  if(p.promo) $('mPromo').textContent=p.promo;
+  $('mClose').textContent = isNew ? (p.cta||'Забрать') : 'Закрыть';
+  $('mClose').onclick=()=>{
+    if(isNew && p.needsAuth){ goLogin('prize_'+t); }
+    else if(isNew && p.promo){
+      track('honey-promo-copy',{threshold:t, code:p.promo});
+      navigator.clipboard?.writeText(p.promo).then(()=>toast('Промокод скопирован')).catch(()=>{});
+    }
+    $('overlay').classList.remove('show');
+  };
+  track('honey-prize-modal-open',{threshold:t, prize_type:type, is_new:isNew});
+  $('overlay').classList.add('show');
+}
+$('overlay').onclick=e=>{ if(e.target===$('overlay')) $('overlay').classList.remove('show'); };
+
+/* ── основной рендер ───────────────────────────────────── */
+function render(){
+  /* горшочек не найден */
+  if(state.error==='not_found'){
+    showNote('🔍','Горшочек не найден',
+      'Возможно, ссылка устарела или в ней опечатка. Но свой горшочек можно завести прямо сейчас.',
+      'Завести свой горшочек', ()=>{ MockAPI._reset(); mode='owner'; hideNote(); refresh(); });
+    return;
+  }
+  /* акция закончилась */
+  if(!state.campaign_active){
+    showNote('🍯','Медовый Спас закончился',
+      'Спасибо, что наполняли горшочки вместе с нами. Все выданные промокоды продолжают действовать.',
+      'Открыть Premium', ()=>track('honey-premium-click',{place:'finished_screen'}));
+    return;
+  }
+  hideNote();
+
+  const s=state.spoons;
+  $('pct').textContent = s*10+'%';
+  $('fill').style.width = s*10+'%';
+  renderPot(s, state.sealed);
+
+  const next=state.prizes.find(p=>!p.unlocked);
+  const allClaimed=state.prizes.every(p=>p.claimed);
+
+  /* подсказка анониму — после третьей ложки, когда терять уже жалко */
+  $('saveHint').style.display = (mode==='owner' && SEGMENT==='anon' && s>=3) ? 'flex' : 'none';
+
+  if(mode==='owner'){
+    $('title').textContent='Твой горшочек';
+    $('subline').textContent=`${s} из 10 ложечек собрано`;
+    $('giftsTitle').textContent='Призы за наполнение';
+    $('progressBlock').style.display='';
+    $('shareBlock').style.display='';
+    $('shareText').style.display='';
+    $('hint').textContent = next ? `+${next.threshold-s} до приза`
+                                 : (allClaimed ? 'Все призы получены' : 'Все призы открыты');
+    $('shareText').textContent = s>=10
+      ? 'Делиться можно, чтобы друзья тоже получили призы!'
+      : 'Поделись, чтобы наполнить горшочек и получить призы';
+    $('shareLabel').textContent='Поделиться';
+    $('shareIcon').style.display='';
+    $('shareBtn').onclick=share;
+    $('fillBtn').style.display='none';
+    renderSteps();
+    return;
+  }
+
+  /* ── экран друга ── */
+  $('giftsTitle').textContent='Создай свой горшочек, чтобы тоже получить призы';
+  $('shareIcon').style.display='none';
+
+  /* пришёл по собственной ссылке */
+  if(state.is_owner){
+    $('title').textContent='Это твой горшочек';
+    $('subline').textContent='Себе ложечку не положишь — попроси друзей';
+    $('progressBlock').style.display='';
+    $('hint').textContent = next ? `+${next.threshold-s} до приза` : 'Все призы открыты';
+    $('shareBlock').style.display='';
+    $('shareText').style.display='';
+    $('shareText').textContent='Отправь ссылку друзьям — они и наполнят';
+    $('shareLabel').textContent='Поделиться';
+    $('shareIcon').style.display='';
+    $('shareBtn').onclick=share;
+    $('fillBtn').style.display='';
+    $('fillBtn').disabled=true;
+    $('fillBtn').textContent='Свой горшочек не наполнить';
+    renderSteps();
+    return;
+  }
+
+  $('title').textContent = state.can_add ? 'Горшочек друга' : 'Горшочек пополнен';
+  $('progressBlock').style.display = state.can_add ? '' : 'none';
+  $('subline').textContent = state.can_add
+    ? `${s} из 10 ложечек собрано`
+    : 'Спасибо! Друг стал ближе к подарку';
+  $('hint').textContent = next ? `Осталось ${next.threshold-s} до приза` : 'Горшочек друга полон';
+
+  /* горшочек уже полон — разворачиваем к себе */
+  if(!state.can_add && s>=10){
+    $('title').textContent='Горшочек уже полон';
+    $('subline').textContent='Друг собрал все десять. Заведи свой — призы те же';
+  }
+
+  if(state.can_add){
+    $('shareBlock').style.display='none';
+    $('fillBtn').style.display=''; $('fillBtn').disabled=false;
+    $('fillBtn').textContent='Пополнить горшочек для друга';
+  } else {
+    $('fillBtn').style.display='none';
+    $('shareBlock').style.display='';
+    $('shareText').style.display='';
+    /* у гостя уже есть свой горшочек — не предлагаем создать второй */
+    if(state.viewer_has_own_pot){
+      $('shareText').textContent='У тебя уже есть свой горшочек — посмотри, как он наполняется';
+      $('shareLabel').textContent='Перейти к своему';
+      $('shareBtn').onclick=()=>{
+        track('honey-go-own-click',{from:'friend_screen'});
+        mode='owner'; MockAPI._reset(); refresh();
+      };
+    } else {
+      $('shareText').textContent='Заведи свой горшочек — друзья наполнят его так же';
+      $('shareLabel').textContent='Создать';
+      $('shareBtn').onclick=createOwn;
+    }
+  }
+  renderSteps();
+}
+
+/* ── действия ──────────────────────────────────────────── */
+async function refresh(){
+  const prev = state && !state.error ? state.spoons : null;
+  state = await MockAPI.getPot(mode==='owner', SEGMENT);
+  if(!state.error && prev!==null && state.spoons>prev){
+    [3,7,10].forEach(t=>{ if(prev<t && state.spoons>=t) track('honey-prize-unlock',{threshold:t}); });
+  }
+  render();
+}
+
+async function share(){
+  const url = location.origin+location.pathname+'?friend=mock-1'+
+              '&utm_source=honey&utm_medium=viral&utm_campaign=medovyi_spas';
+  track('honey-share-click',{method: navigator.share ? 'native' : 'clipboard'});
+  if(navigator.share){
+    try{
+      await navigator.share({title:'Медовый Спас',text:'Положи ложку мёда в мой горшочек 🍯',url});
+      track('honey-share-success',{method:'native'}); return;
+    }catch(e){ track('honey-share-cancel',{method:'native'}); }
+  }
+  try{
+    await navigator.clipboard.writeText(url);
+    track('honey-share-success',{method:'clipboard'});
+    toast('Ссылка скопирована');
+  }catch(e){ toast(url); }
+}
+
+async function addSpoon(){
+  busy($('fillBtn'),true);
+  let res;
+  try{ res = await MockAPI.addSpoon(); }
+  catch(e){
+    busy($('fillBtn'),false);
+    track('honey-error',{where:'spoon'});
+    toast('Не получилось положить ложку. Попробуй ещё раз');
+    return;
+  }
+  busy($('fillBtn'),false);
+  track('honey-spoon-add',{result: res.ok?'ok':res.reason, spoons_after: res.spoons ?? null});
+  const msg = {already_added:'Ты уже положил ложку', self:'В свой горшочек ложку не положить',
+               full:'Горшочек уже полон', finished:'Акция завершилась'};
+  toast(res.ok ? 'Ложка мёда добавлена 🍯' : (msg[res.reason]||'Не получилось'));
+  refresh();
+}
+function createOwn(){
+  track('honey-create-own-click',{from:'friend_screen'});
+  mode='owner'; MockAPI._reset(); refresh();
+  toast('Твой горшочек создан');
+}
+$('fillBtn').onclick=addSpoon;
+$('saveLink').onclick=e=>{ e.preventDefault(); goLogin('save_hint'); };
+$('rulesLink').onclick=e=>{ e.preventDefault(); track('honey-rules-click'); toast('→ страница с правилами акции'); };
+$('bannerBtn').addEventListener('click', ()=>track('honey-premium-click',{place:'banner'}));
+
+/* поллинг 15 сек + рефреш при возврате на вкладку */
+setInterval(()=>{ if(!document.hidden && mode==='owner') refresh(); },15000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) refresh(); });
+
+/* ── баннер ────────────────────────────────────────────── */
+/* нижний отступ подстраивается под высоту dev-панели (см. скрипт) */
+function fitDevPad(){
+  const dev=document.querySelector('.dev');
+  document.body.style.paddingBottom = (dev ? dev.offsetHeight + 16 : 16) + 'px';
+}
+window.addEventListener('resize', fitDevPad);
+if(window.ResizeObserver) new ResizeObserver(fitDevPad).observe(document.querySelector('.dev'));
+
+function fitBanner(){
+  const wide=window.matchMedia('(min-width:768px)').matches;
+  $('bannerBtn').classList.toggle('round', !wide);
+  $('bannerBtn').style.height = wide ? '36px' : '48px';
+}
+window.addEventListener('resize', fitBanner);
+
+/* ── dev ───────────────────────────────────────────────── */
+function setDev(){
+  $('devOwner').classList.toggle('active', mode==='owner');
+  $('devFriend').classList.toggle('active', mode==='friend');
+}
+document.querySelectorAll('.lvl').forEach(b=>{
+  b.onclick=()=>{ MockAPI._set(+b.dataset.n); refresh(); };
+});
+$('devPlus').onclick=()=>{ MockAPI._set(Math.min(10,(state.spoons||0)+1)); refresh(); };
+$('devOwner').onclick=()=>{ mode='owner'; MockAPI._flag('isOwnerLink',false); setDev(); refresh(); };
+$('devFriend').onclick=()=>{ mode='friend'; setDev(); refresh(); };
+document.querySelectorAll('.seg').forEach(b=>{
+  b.onclick=()=>{
+    SEGMENT=b.dataset.seg;
+    document.querySelectorAll('.seg').forEach(x=>x.classList.toggle('active', x===b));
+    track('honey-segment-switch',{segment:SEGMENT});
+    refresh();
+  };
+});
+$('devHasOwn').onclick=()=>{
+  mode='friend'; MockAPI._flag('viewerHasOwnPot', !MockAPI._flags().viewerHasOwnPot);
+  setDev(); refresh(); toast('гость со своим горшочком: '+MockAPI._flags().viewerHasOwnPot);
+};
+$('devSelfLink').onclick=()=>{
+  mode='friend'; MockAPI._flag('isOwnerLink', !MockAPI._flags().isOwnerLink);
+  setDev(); refresh(); toast('переход по своей ссылке: '+MockAPI._flags().isOwnerLink);
+};
+$('devNotFound').onclick=()=>{ MockAPI._flag('notFound', !MockAPI._flags().notFound); refresh(); };
+$('devFinished').onclick=()=>{ MockAPI._flag('finished', !MockAPI._flags().finished); refresh(); };
+$('devEvents').onclick=()=>{
+  console.table(EVENTS.map(e=>({event:e.name, spoons:e.payload.spoons, segment:e.payload.segment, screen:e.payload.screen})));
+  toast(`${EVENTS.length} событий — таблица в консоли`);
+};
+$('devClaimAll').onclick=()=>{ MockAPI._claimAll(); refresh(); };
+$('devReset').onclick=()=>{ MockAPI._reset(); mode='owner'; setDev(); refresh(); toast('Сброшено'); };
+
+(async ()=>{
+  fitBanner(); fitDevPad(); await detectHoney(); setDev(); await refresh();
+  track(mode==='owner' ? 'honey-open' : 'honey-friend-open', {entry:mode});
+})();
+</script>
+</body>
+</html>
