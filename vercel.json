@@ -1,12 +1,5 @@
 {
   "cleanUrls": true,
-  "rewrites": [
-    {
-      "source": "/",
-      "has": [{ "type": "query", "key": "friend" }],
-      "destination": "/api/friend"
-    }
-  ],
   "headers": [
     {
       "source": "/og.png",
